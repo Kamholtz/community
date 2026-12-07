@@ -1,5 +1,10 @@
 # My Changes
 
+## VS Code terminal paste
+
+Use Ctrl+Shift+V for Talon paste and clipboard-backed insertion in the focused
+VS Code WSL and PowerShell terminal contexts on Windows.
+
 ## RustDesk paste insertion
 
 RustDesk now uses a paste-to-insert threshold of `1`.
