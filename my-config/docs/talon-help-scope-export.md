@@ -1,6 +1,6 @@
 # Export Talon’s help scope
 
-Say **help scope export** to open the active Talon scope in a new, unsaved VS
+Say **export help scope** to open the active Talon scope in a new, unsaved VS
 Code Markdown editor. The report captures the app or window you were in when
 you spoke, before Talon switches to VS Code. It uses level-two headings for
 Scope, Modes, Tags and Misc, and follows the overlay’s value truncation setting
@@ -9,6 +9,22 @@ Scope, Modes, Tags and Misc, and follows the overlay’s value truncation settin
 Say **help scope** to show or hide the existing overlay instead. Exporting does
 not toggle the overlay, use the clipboard, or paste into an existing editor or
 terminal.
+
+## Command-help exports
+
+The same destination is used for Talon's command help. Say **export help active**
+for enabled rules, **export help context** for every browsable context,
+or **export help context <context>** for one context. Search variants are
+**export help search <text>**, **export help active search <text>**, **export help clip
+search**, and **export help this search**. Clipboard and selection text
+are captured before VS Code receives focus.
+
+Prefix list-based help commands with `export`, including alphabet,
+symbols, language keywords, formatters and operators. While a Talon help
+overlay is open, **export help current** exports its complete current list,
+search, context, or chooser; pagination does not limit the report. Reports are
+snapshots of the source application's active scope, rendered as literal
+Markdown, and are not written to disk automatically.
 
 ## Setup
 
