@@ -1,0 +1,12 @@
+{
+  "name": "talon-help-scope",
+  "displayName": "Talon Help Scope",
+  "publisher": "talon-local",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "main": "./extension.js",
+  "activationEvents": ["onCommand:talon-help-scope.openReport"],
+  "extensionKind": ["ui"]
+}

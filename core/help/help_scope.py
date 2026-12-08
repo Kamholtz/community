@@ -17,40 +17,41 @@ mod.setting(
 def gui(gui: imgui.GUI):
     gui.text("Scope")
     gui.line()
-    gui.spacer()
-    gui.text("Modes")
-    gui.line()
-    for mode in sorted(scope.get("mode")):
-        gui.text(mode)
-    gui.spacer()
-    gui.text("Tags")
-    gui.line()
-    for tag in sorted(scope.get("tag")):
-        gui.text(tag)
-    gui.spacer()
-    gui.text("Misc")
-    gui.line()
-    ignore = {"main", "mode", "tag"}
-    keys = {*scope.data.keys(), *scope.data["main"].keys()}
-    for key in sorted(keys):
-        if key not in ignore:
-            value = scope.get(key)
-            print_value(gui, key, value, ignore)
+    for heading, lines in scope_sections():
+        gui.spacer()
+        gui.text(heading)
+        gui.line()
+        for line in lines:
+            gui.text(line)
     gui.spacer()
     if gui.button("scope close"):
         actions.user.help_scope_toggle()
 
 
-def print_value(gui: imgui.GUI, path: str, value, ignore: Optional[set[str]] = None):
+def scope_sections():
+    yield "Modes", sorted(scope.get("mode"))
+    yield "Tags", sorted(scope.get("tag"))
+    yield "Misc", misc_scope_lines()
+
+
+def misc_scope_lines():
+    ignore = {"main", "mode", "tag"}
+    keys = {*scope.data.keys(), *scope.data["main"].keys()}
+    for key in sorted(keys):
+        if key not in ignore:
+            yield from value_lines(key, scope.get(key), ignore)
+
+
+def value_lines(path: str, value, ignore: Optional[set[str]] = None):
     if isinstance(value, dict):
         if not ignore:
             ignore = set()
         for key in value:
             if key not in ignore:
                 p = f"{path}.{key}" if path else key
-                print_value(gui, p, value[key])
+                yield from value_lines(p, value[key])
     elif value:
-        gui.text(f"{path}: {format_value(value)}")
+        yield f"{path}: {format_value(value)}"
 
 
 def format_value(value):

@@ -1,5 +1,15 @@
 # My Changes
 
+## Talon help scope export
+
+- `help scope export` captures the same report as `help scope` before switching
+  to an open VS Code window. The report opens in a fresh, unsaved Markdown
+  editor, with level-two headings and unchanged report lines.
+- Requires VS Code's Command Server and the local companion extension in
+  [help-scope-extension](my-config/apps/vscode/help-scope-extension).
+  Copy that directory to the VS Code user extensions directory as
+  `talon-local.talon-help-scope-0.0.1`, then reload VS Code.
+
 ## VS Code terminal paste
 
 Use Ctrl+Shift+V for Talon paste and clipboard-backed insertion in the focused
