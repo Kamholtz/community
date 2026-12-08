@@ -215,6 +215,13 @@ Use this workflow to:
 - Test with REPL to isolate voice recognition vs command execution
 - Check microphone input levels and noise
 
+## Personal Feature Documentation
+
+Add or update user-facing Markdown documentation in
+[my-config/docs/](my-config/docs/) when introducing or changing a personal
+configuration feature. Describe how to use it, any prerequisites, and relevant
+limitations. Keep implementation plans separate in [my-config/plans/](my-config/plans/).
+
 ## References & Resources
 
 - **Talon Official**: https://talon.wiki/
