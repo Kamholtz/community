@@ -44,3 +44,5 @@ quick pick$: user.quick_pick_show()
 open talon config: user.open_talon_config_vscode()
 
 toggle hiss scroll: user.toggle_hiss_scroll()
+tranta: key(ctrl-enter)
+

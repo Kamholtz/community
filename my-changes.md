@@ -317,3 +317,7 @@ Added a persistent Whisper toggle to the global quick-pick bottom row. Green ind
 - Aligned the palette shortcut with the local `Ctrl+Shift+P` binding and
   enabled Obsidian's built-in CLI route for Talon commands, including opening
   the Command Palette for `please` searches.
+
+## 2026-12-11: Global Ctrl+Enter command
+
+- Added the global voice command `tranta` to press Ctrl+Enter.
